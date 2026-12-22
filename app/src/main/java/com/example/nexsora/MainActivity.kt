@@ -41,7 +41,11 @@ class MainActivity : AppCompatActivity() {
         appList.layoutManager = grid
         appList.isNestedScrollingEnabled = true
 
-        allApps = loadInstalledApps()
+        // Uses the cached list, so the drawer opens instantly
+        allApps = AppCache.getApps(this)
+
+        // Show the real number of apps in the header
+        findViewById<TextView>(R.id.appCount).text = "${allApps.size} APPS"
 
         // Re-filter the list every time the user types
         searchBox.addTextChangedListener(object : TextWatcher {
@@ -140,23 +144,6 @@ class MainActivity : AppCompatActivity() {
             .edit()
             .putString(prefsKey, list.joinToString(","))
             .apply()
-    }
-
-    private fun loadInstalledApps(): List<AppInfo> {
-        val pm = packageManager
-        val mainIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-
-        return pm.queryIntentActivities(mainIntent, 0)
-            .filter { it.activityInfo.packageName != packageName }
-            .map {
-                AppInfo(
-                    label = it.loadLabel(pm).toString(),
-                    packageName = it.activityInfo.packageName,
-                    activityName = it.activityInfo.name,
-                    icon = it.loadIcon(pm)
-                )
-            }
-            .sortedBy { it.label.lowercase() }
     }
 
     private fun buildGroupedItems(apps: List<AppInfo>): List<ListItem> {

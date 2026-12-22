@@ -2,16 +2,14 @@ package com.example.nexsora
 
 import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 
 class HomeActivity : AppCompatActivity() {
 
@@ -29,13 +27,16 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private val permissionRequest =
-        registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) {
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
             refreshCalendar()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+
+        // Load the app list in the background so the drawer opens fast
+        AppCache.preload(this)
 
         eventTitle = findViewById(R.id.eventTitle)
         eventTime = findViewById(R.id.eventTime)
