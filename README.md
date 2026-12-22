@@ -1,11 +1,20 @@
-First version of Nexsora.
+# Nexsora
 
-- Black and white app drawer with A-F, G-M, N-P and S-Y sections
-- Search that filters apps as you type
-- Pinned apps (long-press an app, up to 4)
-- Home screen with clock and your next calendar event
-- Orbit illustration
+A minimal, black-and-white Android launcher designed to keep your home screen clean, fast, and distraction-free.
 
-**Permissions:** Nexsora asks for calendar access so it can show your next event on the home screen. It only reads your calendar on your phone and doesn't send it anywhere. You can say no, and the card will show "No upcoming events."
+## Features
+- **Grouped App Drawer:** Clean monochrome layout organized into A–F, G–M, N–P, and S–Y sections.
+- **Instant Search:** Filter your installed apps in real time as you type.
+- **Pinned Apps:** Long-press any app to pin up to 4 favorites for quick access.
+- **Minimal Home Screen:** Displays the current clock alongside your next upcoming calendar event.
+- **Orbit Visual:** Features a clean custom orbit illustration on the home screen.
 
-**To install:** download the Nexsora APK from the files below, open it on your Android phone, allow installs from your browser, then tap Install. Set Nexsora as your launcher when asked.
+## Permissions
+Nexsora requests **Calendar** access solely to display your next upcoming event on the home screen. All calendar data is read locally on your device and is never sent anywhere. This permission is completely optional—if declined, the home screen card will simply display *"No upcoming events."*
+
+## Installation
+1. Go to the **Releases** section of this repository and download the latest `Nexsora` APK.
+2. Open the downloaded APK file on your Android phone.
+3. If prompted, allow installs from your browser or file manager.
+4. Tap **Install**.
+5. Once installed, press your Home button and set **Nexsora** as your default launcher when prompted.
